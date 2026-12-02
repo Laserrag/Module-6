@@ -13,11 +13,11 @@ pygame.display.set_caption(
     "Wildlife Information Display"
 )
 background_image = pygame.transform.scale(
-    pygame.image.load("background.png").convert(),
+    pygame.image.load("bg.png").convert(),
     (SCREEN_WIDTH, SCREEN_HEIGHT)
 )
 wildlife_image = pygame.transform.scale(
-    pygame.image.load("tiger.png").convert_alpha(),
+    pygame.image.load("Tiger.png").convert_alpha(),
     (220, 220)
 ) 
 wildlife_rect = wildlife_image.get_rect(

@@ -1,10 +1,10 @@
 class Book:
-
-def __init__(self, title, author):
+    def __init__(self, title, author):
         self.title   = title
         self.author  = author
         self.is_borrowed = False   
-def borrow(self):
+    
+    def borrow(self):
         pass
 def return_book(self):
         pass

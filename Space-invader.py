@@ -17,4 +17,43 @@ pygame.init()
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 background = pygame.image.load("images(1).jpg")
 pygame.display.set_caption("Space Invader")
-icon = pygame.image.load("")
+icon = pygame.image.load("ufo.jpg")
+pygame.display.set_icon(icon)
+
+player_img = pygame.image.load("PLayer.jpg")
+player_x = PLAYER_START_X
+player_y = PLAYER_START_Y
+playerX_change = 0
+
+enemy_img = []
+enemy_x = []
+enemy_y = []
+enemyX_change = []
+enemyY_change = []
+number_of_enemies = 6
+
+for _i in range(number_of_enemies):
+    enemy_img.append(pygame.image.load("enemy.jpg"))
+    enemy_x.append(random.randint(0, SCREEN_WIDTH - 64))
+    enemy_y.append(random.randint(ENEMY_START_Y_MIN, ENEMY_START_Y_MAX))
+    enemyX_change.append(ENEMY_SPEED_X)
+    enemyY_change.append(ENEMY_SPEED_Y)
+
+bullet_img = pygame.image.load("bullet.jpg")
+bullet_x = 0
+bullet_y = PLAYER_START_Y
+bulletX_change = 0
+bulletY_change = BULLET_SPEED_Y
+bullet_state = "ready"
+
+score_value = 0
+font = pygame.font.Font("freesansbold.ttf", 32)
+textX = 10
+textY = 10
+
+over_font = pygame.font.Font("freesansbold.ttf", 64)
+
+def show_score(x, y):
+    score = font.render("Score : " + str(score_value), True, (255, 255, 255))
+    screen.blit(score, (x, y))
+

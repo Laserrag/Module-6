@@ -16,3 +16,5 @@ COLLISION_DISTANCE = 27
 pygame.init()
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 background = pygame.image.load("images(1).jpg")
+pygame.display.set_caption("Space Invader")
+icon = pygame.image.load("")

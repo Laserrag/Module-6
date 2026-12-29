@@ -63,3 +63,11 @@ def game_over_text():
 
 def player(x, y):
     screen.blit(player_img, (x, y))
+
+def enemy(x, y, i):
+    screen.blit(enemy_img[i], (x, y))
+
+def fire_bullet(x, y):
+    global bullet_state
+    bullet_state = "fire"
+    screen.blit(bullet_img, (x + 16, y + 10))

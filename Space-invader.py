@@ -21,8 +21,8 @@ icon = pygame.image.load("ufo.jpg")
 pygame.display.set_icon(icon)
 
 player_img = pygame.image.load("PLayer.jpg")
-player_x = PLAYER_START_X
-player_y = PLAYER_START_Y
+playerX = PLAYER_START_X
+playerY = PLAYER_START_Y
 playerX_change = 0
 
 enemy_img = []
@@ -40,8 +40,8 @@ for _i in range(number_of_enemies):
     enemyY_change.append(ENEMY_SPEED_Y)
 
 bullet_img = pygame.image.load("bulet.jpg")
-bullet_x = 0
-bullet_y = PLAYER_START_Y
+bulletX = 0
+bulletY = PLAYER_START_Y
 bulletX_change = 0
 bulletY_change = BULLET_SPEED_Y
 bullet_state = "ready"
@@ -82,7 +82,18 @@ while running:
     screen.blit(background(0, 0))
 
     for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            running = False
-        if event.type == pygame.keydown:
-            None
+      if event.type == pygame.QUIT:
+          running = False
+      if event.type == pygame.KEYDOWN:
+          if event.key == pygame.K_LEFT:
+              playerX_change = -5
+          if event.key == pygame.K_RIGHT:
+              playerX_change = 5
+          if event.key == pygame.K_SPACE and bullet_state == "ready":
+              bulletX = playerX
+              fire_bullet(bulletX, bulletY)
+    if event.type == player.KEYUP and event.key in [pygame.K_LEFT,pygame.K_RIGHT]:
+        playerX_change = 0
+
+playerX += playerX_change
+playerX = max(0, min(playerX, SCREEN_WIDTH - 64))

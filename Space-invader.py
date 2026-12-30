@@ -100,10 +100,9 @@ while running:
           playerX_change = 0
 
     playerX += playerX_change
-    playerX = max(0, min(playerX, SCREEN_WIDTH - 64))  # 64 is the size of the player
-
+    playerX = max(0, min(playerX, SCREEN_WIDTH - 64)) 
     for i in range(num_of_enemies):
-        if enemyY[i] > 340:  # Game Over Condition
+        if enemyY[i] > 340: 
             for j in range(num_of_enemies):
                 enemyY[j] = 2000
             game_over_text()

@@ -3,8 +3,8 @@ import random
 import pygame
 
 # Constants
-SCREEN_WIDTH = 1000
-SCREEN_HEIGHT = 800
+SCREEN_WIDTH = 800
+SCREEN_HEIGHT = 500
 PLAYER_START_X = 370
 PLAYER_START_Y = 380
 ENEMY_START_Y_MIN = 100
@@ -18,9 +18,8 @@ pygame.init()
 
 screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
-background = pygame.image.load('images (1).jpg').convert_alpha(),
-(1000, 800)
-
+background = pygame.image.load("images (1).jpg").convert()
+background = pygame.transform.scale(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
 pygame.display.set_caption("Space Invader")
 icon = pygame.image.load('ufo.jpg')
 pygame.display.set_icon(icon)
@@ -84,8 +83,8 @@ def isCollision(enemyX, enemyY, bulletX, bulletY):
 running = True
 while running:
     screen.fill((0, 0, 0))
-    screen.blit(background (0,0))
-    
+    screen.blit(background, (SCREEN_WIDTH, SCREEN_HEIGHT))
+
     for event in pygame.event.get():
       if event.type == pygame.QUIT:
           running = False
